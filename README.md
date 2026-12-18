@@ -1,19 +1,52 @@
-# agentforce-voice-hackathon-2026
-Personal Notes for Agentforce Voice Hackathon 2026
+# TMT Builder - AF Voice Hackthon 2026 • Pre-Work
 
-# Become an Agentblazer Champion 2026 -> Quick Start: Assemble a Service Agent with Agentforce Builder
+**[Heroku Direct Link](https://af-voice-hackathon-hub-2306f4158cc3.aster-virginia.herokuapp-internal.com/)**
 
-**[Trailhead Direct Link](https://trailhead.salesforce.com/content/learn/modules/quick-start-assemble-a-service-agent-with-agentforce-builder?trail_id=become-an-agentblazer-champion-2026)**
-
-Create a service agent to assist with bookings and recommendations.
-
----
----
-
-[↩️ Back to **`Agentblazer Champion 2026`**](../README.md)
+> [!NOTE]
+> If the **Heroku Direct Link** doesn't work, don't fret I got you 😊.
+>
+> That's the whole reason for this repository, your welcome 😊.
+>
 
 ---
 ---
+
+## 📋 Table of Contents
+
+- [Agentforce Voice Hands-On Workshop](#agentforce-voice-hands-on-workshop)
+- [How this works](#how-this-works)
+- [🏠 Pre-work · Do these by the day before · ~1 hr setup (mostly waiting) + ~30 min optional reading](#-pre-work--do-these-by-the-day-before--1-hr-setup-mostly-waiting--30-min-optional-reading)
+- [🔴 Live session · Thu Dec 17 · 12:00–1:30 pm PT · Zoom · 90 min](#-live-session--thu-dec-17--1200130-pm-pt--zoom--90-min)
+- [🎒 Homework · Optional, after the session · ~1 hr, at your own pace](#-homework--optional-after-the-session--1-hr-at-your-own-pace)
+- [📚 Reference · Any time](#-reference--any-time)
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## Agentforce Voice Hands-On Workshop
+Build a voice agent that helps people install Slack, give it a real phone number, and *call it from your own phone.* Then look at the call the way a supervisor would.
+
+📅 Thu Dec 17 · 12:00–1:30 pm PT · Zoom  🏠 Pre-work: ~1 hour, start a day early
+
+![Completed](./assets/completed.png)
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## How this works
+
+> [!IMPORTANT]
+>
+> Do the pre-work first. The org takes time to spin up, so start at least a day before. On the day, we build the live sections together. Homework is optional and there whenever you want more. Your checkboxes are saved in this browser, so you can close the tab and pick up where you left off.
+>
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## 🏠 Pre-work · Do these by the day before · ~1 hr setup (mostly waiting) + ~30 min optional reading
 
 <table>
   <tr>
@@ -83,3 +116,33 @@ Create a service agent to assist with bookings and recommendations.
     </td>
   </tr>
 </table>
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## 🔴 Live session · Thu Dec 17 · 12:00–1:30 pm PT · Zoom · 90 min
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## 🎒 Homework · Optional, after the session · ~1 hr, at your own pace
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## 📚 Reference · Any time
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+---
+
+[↪️ Next **TMT Builder - AF Voice Hackthon 2026**](./000_Pre-Work/000_Start-Here/README.md)
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+---

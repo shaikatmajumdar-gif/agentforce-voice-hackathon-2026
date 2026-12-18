@@ -1,4 +1,4 @@
-# TMT Builder - AF Voice Hackthon 2026 • Pre-Work
+# TMT Builder - AF Voice Hackthon 2026 • BEFORE WE BEGIN • Pre-Work
 
 **[Heroku Direct Link](https://af-voice-hackathon-hub-2306f4158cc3.aster-virginia.herokuapp-internal.com/#/s/00-start-here)**
 
@@ -16,7 +16,19 @@
 ---
 ---
 
+[↩️ Back to **TMT Builder - AF Voice Hackthon 2026**](../../README.md) · [↪️ Next **1️⃣ CONCEPT • Why Voice Matters**](../001_Why-Voice-Matters/README.md)
+
+[🔝 Back to **Top**](#-table-of-contents)
+
 ---
+---
+
+> [!IMPORTANT]
+>
+> BY THE END OF THIS PAGE
+>
+> You have your own **STORM demo org,** Data 360 and call transcription are switched on, the browser audio path is cleared, and **your phone number is already claimed.** Do all of this **at least a day before** the session — most of the hour is waiting for things to spin up, and a gap found on the day is a lost session.
+>
 
 ## 📋 Table of Contents
 
@@ -32,7 +44,8 @@
 - [Getting unstuck](#getting-unstuck)
 - [Where this comes from](#where-this-comes-from)
 
----
+[🔝 Back to **Top**](#-table-of-contents)
+
 ---
 
 ## Time Estimate
