@@ -42,7 +42,6 @@ Create a service agent to assist with bookings and recommendations.
         </tr>
       </table>
       <br>
-      ![alt text](image.png)
       <!-- Units -->
       <table>
         <tr>
