@@ -32,10 +32,11 @@
 
 - [The round trip, in three moves](#the-round-trip-in-three-moves)
 - [⏳ Two different clocks: call-setup delay (PDD) vs. the talking budget](#-two-different-clocks-call-setup-delay-pdd-vs-the-talking-budget)
-- [Voice ≠ chat: the same answer, rebuilt](#voice--chat-the-same-answer-rebuilt)
-- [Why a business actually wants this](#why-a-business-actually-wants-this)
-- [📞 Hear one right now (optional)](#-hear-one-right-now-optional)
-- [Where we're headed](#where-were-headed)
+- [Go deeper — the full journey a call takes 🧭](#go-deeper--the-full-journey-a-call-takes-)
+- [🧠 The Unified Planner — the clever bit](#-the-unified-planner--the-clever-bit)
+- [⏱ Semantic end-pointing — how it knows you're done](#-semantic-end-pointing--how-it-knows-youre-done)
+- [🔒 Where your voice actually goes (trust & privacy)](#-where-your-voice-actually-goes-trust--privacy)
+- [✅ Check yourself](#-check-yourself)
 - [Where this comes from](#where-this-comes-from)
 
 [🔝 Back to **Top**](#-table-of-contents)
@@ -58,7 +59,6 @@ When you speak to a voice agent, your words make a round trip through **three mo
 
 The sub-second budget above is the **talking** clock — how fast the agent replies once you're connected. But there's a second clock that runs before anyone says a word: the wait between when you finish dialing and when you hear the first ring. The industry name for it is **PDD — Post-Dial Delay,** and it's a completely separate thing from your pipeline latency. Confusing the two sends people debugging the wrong part.
 
-
 | 🔍 Aspect | 📞 Post-Dial Delay (PDD) | 🗣️ Mouth-to-ear / pipeline latency |
 | :--- | :--- | :--- |
 | ⏱️ **When** | Before ringing — call setup | During the conversation — each turn |
@@ -68,7 +68,7 @@ The sub-second budget above is the **talking** clock — how fast the agent repl
 
 The best way to feel the difference is to place a call. Pick a caller location and watch the `INVITE` travel hop-by-hop to the Agentforce number — the timer is the PDD building up as it goes, and the marker drops onto the industry benchmark scale when it finally rings.
 
-![Two Different Clocks: Call-Setup Delay (PDD) vs. The Talking Budget](./assets/003_TWO_DIFFERENT_CLOCKS-CALL_SETUP_DELAY_(PDD)_VS_THE_TALKING_BUDGET.gif)
+![Two Different Clocks: Call-Setup Delay (PDD) vs. The Talking Budget](./assets/002_TWO_DIFFERENT_CLOCKS-CALL_SETUP_DELAY_(PDD)_VS_THE_TALKING_BUDGET.gif)
 
 > [!IMPORTANT]
 >
@@ -95,7 +95,7 @@ The round trip above shows **what happens** to a sentence: three moves, plus the
 
 Press **▶ Play the call** and watch the voice travel. **Click any tier** to see what it does — and peek at the component behind it.
 
-![The Full Journey A Call Takes](./assets/004_THE_FULL_JOURNEY_A_CALL_TAKES.gif)
+![The Full Journey A Call Takes](./assets/003_THE_FULL_JOURNEY_A_CALL_TAKES.gif)
 
 > [!IMPORTANT]
 >
@@ -114,51 +114,72 @@ The "Think" stage is where the **Atlas Reasoning Engine** lives — the brain be
 
 So Atlas runs the **Unified Planner** — one planner that now serves both chat and voice, and adapts how hard it thinks to the channel it's in. On voice it takes the fast, focused path and layers on spoken-delivery smarts. Here's the trade, honestly:
 
-![alt text](image.png)
-
-![Why A Business Actually Wants This](./assets/002_WHY_A_BUSINESS_ACTUALLY_WANTS_THIS.png)
-
-The Slack-install line you're building is a toy version of a real pattern: a **tier-one support agent** that handles the FAQs by voice, does the boring walkthroughs perfectly every time, and hands the genuinely stuck callers to a human who can already see what was tried. That's a story you can tell a customer on Monday.
-
-[🔝 Back to **Top**](#-table-of-contents)
-
----
-
-## 📞 Hear one right now (optional)
-
-Before you build anything, you can call a *real, live* Agentforce voice agent Salesforce runs. Do it on speaker if you're near others — it's the fastest way to calibrate what "good" sounds like.
-
-![Salesforce's Real Help Line](./assets/003_SALESFORCE_REAL_HELP_LINE.png)
-
-![A Second Demo Line](./assets/004_A_SECOND_DEMO_LINE.png)
+![The Unified Planner - The Clever Bit](./assets/004_THE_UNIFIED_PLANNER-THE_CLEVER_BIT.png)
 
 > [!IMPORTANT]
 >
-> LISTEN FOR THESE
+> **💡 One planner, one engine — how to say it to a customer**
 >
-> How fast does it answer? Can you cut it off mid-sentence (that's called *barge-in*)? Does it sound like it's reading, or talking? Keep those in mind — in a few hours you'll be judging your own agent on exactly this.
+> There used to be a separate voice-only planner. That's gone. Today the **Atlas Reasoning Engine** uses a single **Unified Planner** across text and voice — so an agent reasons consistently on every channel, and the planner simply *dials its effort to fit the half-second budget* when the channel is a phone call.
+>
+> The public brand is the **Atlas Reasoning Engine**; "Unified Planner" is the planner inside it. Lead with Atlas when you talk to customers.
 >
 
-![Or see the full demo — the EDO line](./assets/005_OR_SEE_THE_FULL_DEMO—THE_EDO_LINE.png)
+### What the planner does that a chat brain never had to
 
-> [!TIP]
+Remember the chat-vs-voice table from Section 1? On voice, the Unified Planner is where a lot of that "rebuilding" actually happens — it shapes answers *for the ear:*
+
+| 🛡️ Guardrail | ⚙️ What it does | 📞 Why it matters on a call |
+| :--- | :--- | :--- |
+| 🗣️ **Spoken formatting** | ⏸️ Inserts strategic pauses — e.g. separating a house number from a street name, or digits from words | ✍️ `"3229 McKinney"` said as one blur is unusable; paced, it's easy to write down |
+| 📏 **Length limits** | ✂️ Keeps responses concise, within word budgets | ⏱️ Long spoken answers get talked over or forgotten — brevity is a feature, not a compromise |
+| 🔒 **Content safety** | 🔍 Screens what gets said out loud | 🤝 Same trust bar as everywhere else in the platform |
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+## ⏱ Semantic end-pointing — how it knows you're done
+
+Here's a subtle one. How does the agent know you've *finished* talking, so it can start thinking? The naive answer is "wait for silence." But silence is a terrible signal — people pause mid-sentence to think, and a pause is not the end of a turn.
+
+![Semantic end-pointing — how it knows you're done](./assets/005_SEMANTIC_END_POINTING-HOW_IT_KNOWS_YOU_ARE_DONE.png)
+
+> [!IMPORTANT]
 >
-> 🔒 IF SOMEONE ASKS "WHERE DOES MY VOICE GO?"
+> YOU'LL HEAR THIS THE MOMENT YOU CALL
 >
-> Plain-language answer, true for every one of these lines: the audio is handled by speech sub-processors under **Zero Data Retention** — processed to transcribe or speak, then **discarded, never used to train models,** and the Trust Layer masks PII and keeps an audit log. You'll get the full version in Section 2.
+> When you read a Slack URL out loud with a natural pause in the middle, good end-pointing waits for you; bad end-pointing cuts you off. This is one of the first things you'll test on your own agent in Section 7.
 >
 
 [🔝 Back to **Top**](#-table-of-contents)
 
 ---
 
-## Where we're headed
+## 🔒 Where your voice actually goes (trust & privacy)
 
-- [X] ⚡ **I can explain** why sub-second response time is the make-or-break metric for voice.
-- [X] 🎙️ **I can name** three ways a voice answer differs from the same answer in chat.
-- [X] 💼 **I can give** a customer one concrete business reason to want a voice agent.
+FDEs get asked this in every customer conversation, so it's worth knowing cold. Two providers handle speech: one turns the caller's speech into text, the other turns the agent's reply into speech. Both run **inside the Salesforce trust boundary**, not in someone else's cloud by default.
 
-Next up — **How Voice Actually Works** — opens the pipeline and shows you exactly where that half-second is spent.
+![Where your voice actually goes](./assets/006_WHERE_YOUR_VOICE_ACTUALLY_GOES.png)
+
+| ❓ Concern | 🛡️ The answer |
+| :--- | :--- |
+| 🎙️ **Is my audio used to train models?** | 🚫 **No.** Every external LLM provider operates under **Zero Data Retention (ZDR)**. Deepgram uses a dedicated opt-out; audio is not used for model improvement. |
+| 🔊 **Is the generated speech stored?** | 🗑️ **No.** ElevenLabs runs in a *"zero retention mode"* — immediate deletion, restricted logging, never sent to a database. |
+| ☁️ **Does it leave Salesforce?** | 🔒 **By default it runs inside the trust boundary.** Failover to external infra happens only under ZDR terms. |
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
+### ✅ Check yourself
+
+- [ ] 🎙️ **Three pipeline stages:** I can name the three pipeline stages (`listen` / `think` / `speak`) and roughly what each costs.
+- [ ] 🏗️ **Five-tier debugging:** Given a symptom, I can say which of the five tiers to debug first — and I know my build work lives in **Tier 4**.
+- [ ] 🧠 **Unified Planner trade-off:** I can explain the Unified Planner trade-off — one planner across text and voice, running inside the **Atlas Reasoning Engine**, that dials its effort to fit the half-second budget.
+- [ ] ⏸️ **Semantic end-pointing:** I can explain semantic end-pointing and why silence alone is a bad signal.
+- [ ] 📞 **PDD vs. pipeline latency:** I can tell apart PDD (call-setup delay, carrier-controlled) from pipeline latency, and know why we benchmark with in-country test calls.
+- [ ] 🔒 **Trust boundary & ZDR:** I can answer a customer's *"where does my voice go?"* question with the trust-boundary + ZDR story.
 
 [🔝 Back to **Top**](#-table-of-contents)
 
@@ -166,11 +187,11 @@ Next up — **How Voice Actually Works** — opens the pipeline and shows you ex
 
 ## Where this comes from
 
-- [Salesforce Engineering — How AI-Driven Testing Enabled Sub-Second Latency for Agentforce Voice (the TTFA budget)](https://engineering.salesforce.com/how-ai-driven-testing-enabled-sub-second-latency-for-agentforce-voice/)
-- [Salesforce Help — Agentforce Voice product overview and voice instruction guidance (spoken-delivery guardrails)](https://help.salesforce.com/s/articleView?id=ai.agentforce_voice.htm&language=en_US)
-- [Voice UX for Agentforce (Philipp Hänggi) — "the technology is no longer the bottleneck, the design is" framing](https://www.salesforce.com/blog/voice-design-principles/)
-- [Salesforce — the 1-800-NO-SOFTWARE help line (live Agentforce voice agent) and the always-on demo lines](https://www.salesforce.com/agentforce/voice/)
-- [Trailhead — Agentforce Voice Quick Look](https://trailhead.salesforce.com/content/learn/modules/agentforce-voice-quick-look)
+* [Salesforce Help — _How Agentforce Voice Works_ (the STT → Atlas Reasoning Engine / Unified Planner → TTS pipeline), and voice instruction guidance (spoken-delivery guardrails)](https://help.salesforce.com/s/articleView?id=ai.agentforce_voice.htm&language=en_US)
+* [Salesforce Engineering — _How AI-Driven Testing Enabled Sub-Second Latency for Agentforce Voice_ (latency budget, semantic end-pointing)](https://engineering.salesforce.com/how-ai-driven-testing-enabled-sub-second-latency-for-agentforce-voice/)
+* [_Voice UX for Agentforce_ (Philipp Hänggi) — human turn-transition timing (~200 ms; the ~500–1000 ms "feels broken" threshold) and chained-pipeline vs. speech-to-speech latency](https://www.salesforce.com/blog/voice-design-principles/)
+* [Telecom-industry references on _Post-Dial Delay_ — PDD benchmark bands, per-hop signaling cost, least-cost routing, and the setup-delay-vs-voice-latency distinction (internal call-latency explainer)](https://www.cekura.ai/blogs/post-dial-delay)
+* [Salesforce Help / Trust — Zero Data Retention and provider deployment terms (Deepgram, ElevenLabs)](https://help.salesforce.com/s/articleView?id=ai.agentforce_voice.htm&language=en_US)
 
 [🔝 Back to **Top**](#-table-of-contents)
 
