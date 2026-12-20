@@ -8,6 +8,11 @@
 > That's the whole reason for this repository, your welcome 😊.
 >
 
+> [!IMPORTANT]
+>
+> 🧪 Interactive — this one is not a slide deck — 6 of 6 done
+>
+
 ---
 ---
 
@@ -174,12 +179,12 @@ FDEs get asked this in every customer conversation, so it's worth knowing cold. 
 
 ### ✅ Check yourself
 
-- [ ] 🎙️ **Three pipeline stages:** I can name the three pipeline stages (`listen` / `think` / `speak`) and roughly what each costs.
-- [ ] 🏗️ **Five-tier debugging:** Given a symptom, I can say which of the five tiers to debug first — and I know my build work lives in **Tier 4**.
-- [ ] 🧠 **Unified Planner trade-off:** I can explain the Unified Planner trade-off — one planner across text and voice, running inside the **Atlas Reasoning Engine**, that dials its effort to fit the half-second budget.
-- [ ] ⏸️ **Semantic end-pointing:** I can explain semantic end-pointing and why silence alone is a bad signal.
-- [ ] 📞 **PDD vs. pipeline latency:** I can tell apart PDD (call-setup delay, carrier-controlled) from pipeline latency, and know why we benchmark with in-country test calls.
-- [ ] 🔒 **Trust boundary & ZDR:** I can answer a customer's *"where does my voice go?"* question with the trust-boundary + ZDR story.
+- [X] 🎙️ **Three pipeline stages:** I can name the three pipeline stages (`listen` / `think` / `speak`) and roughly what each costs.
+- [X] 🏗️ **Five-tier debugging:** Given a symptom, I can say which of the five tiers to debug first — and I know my build work lives in **Tier 4**.
+- [X] 🧠 **Unified Planner trade-off:** I can explain the Unified Planner trade-off — one planner across text and voice, running inside the **Atlas Reasoning Engine**, that dials its effort to fit the half-second budget.
+- [X] ⏸️ **Semantic end-pointing:** I can explain semantic end-pointing and why silence alone is a bad signal.
+- [X] 📞 **PDD vs. pipeline latency:** I can tell apart PDD (call-setup delay, carrier-controlled) from pipeline latency, and know why we benchmark with in-country test calls.
+- [X] 🔒 **Trust boundary & ZDR:** I can answer a customer's *"where does my voice go?"* question with the trust-boundary + ZDR story.
 
 [🔝 Back to **Top**](#-table-of-contents)
 
