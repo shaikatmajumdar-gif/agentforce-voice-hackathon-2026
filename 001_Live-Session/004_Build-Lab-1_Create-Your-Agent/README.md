@@ -237,7 +237,7 @@ Right now your agent can talk, but it doesn't know anything. Give it **one subag
 
 ---
 
-### You built a thing that speaks 🎉
+## You built a thing that speaks 🎉
 
 - [X] 🌐 **Agent & language:** My agent exists and its language is pinned to `en_US`.
 - [X] 🔗 **Trusted URLs & CORS:** All five **Trusted URLs** + **CORS** are in place — the audio path is clear.
